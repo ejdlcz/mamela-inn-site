@@ -1,0 +1,13 @@
+:root {
+  --ink: #17302a;
+  --leaf: #1f5c4a;
+  --mango: #f2b632;
+  --shell: #f7faf8;
+  --mist: #e3eee9;
+  --error: #a1261b;
+  --display: 'Young Serif', Georgia, serif;
+  --body: 'Figtree', system-ui, sans-serif;
+  --gap: 1.25rem;
+  --pad: clamp(1.25rem, 6vw, 6rem);
+  --radius: 6px;
+}
