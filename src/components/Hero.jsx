@@ -8,8 +8,7 @@ export default function Hero() {
         <p>{site.tagline}</p>
         <a className="button" href="#book">Book Your Stay</a>
       </div>
-      <div className="window" role="img" aria-label="Photo of Mamela's Inn"
-        style={site.heroImage ? { backgroundImage: `url(${site.heroImage})` } : undefined} />
+      <figure className="photo"><img src={site.heroImage} alt="Mamela's Inn building and courtyard" /></figure>
     </section>
   );
 }

@@ -1,20 +1,22 @@
 // Edit business details here. Anything in [brackets] is a placeholder.
 export const site = {
   name: "Mamela's Inn",
-  headline: 'Rest easy at Mamela’s Inn',
-  tagline: 'Simple, comfortable rooms. Book directly with us.',
-  heroImage: '', // e.g. './hero.jpg' (put the file in a "public" folder)
-  about: '[Tell your story: who Mamela is, when the inn opened, and what guests can expect.]',
+  headline: 'At Home Tayo',
+  tagline: 'A clean, family-oriented inn in Kiamba, Sarangani, walking distance to the Celebes Sea.',
+  // Used when a room has no image_url. Matched against the room name.
+  roomImages: { standard: './images/room-standard.jpg', deluxe: './images/room-deluxe.jpg', family: './images/room-family.jpg' },
+  heroImage: './images/hero.jpg',
+  about: 'We offer a safe and peaceful stay, away from the hustle and bustle of a city. We are excited to have you try and experience our hospitality like home.',
   amenities: [
     ['📶', 'Free Wi-Fi'], ['🚗', 'Parking'], ['❄️', 'Air conditioning'],
     ['🚿', 'Hot shower'], ['📺', 'TV'], ['☕', 'Coffee and water'],
   ],
-  address: '[Street, Barangay, City, Province, Philippines]',
-  landmarks: ['[Landmark 1, 5 minutes away]', '[Landmark 2, 10 minutes away]', '[Transport terminal, 15 minutes away]'],
-  mapEmbedUrl: 'https://www.google.com/maps?q=Philippines&output=embed',
+  address: 'Purok Ilang Ilang, Poblacion, Kiamba, Sarangani Province',
+  landmarks: ['Celebes Sea, within walking distance', 'Main highway, a few meters away'],
+  mapEmbedUrl: 'https://www.google.com/maps?q=Poblacion,+Kiamba,+Sarangani&output=embed',
   checkIn: '2:00 PM',
   checkOut: '12:00 NN',
-  phone: '[+63 900 000 0000]',
+  phone: '+63 920 507 6562',
   email: '[hello@example.com]',
   social: [['Facebook', 'https://facebook.com/'], ['Instagram', 'https://instagram.com/']],
   cancellation: '[Example: free cancellation up to 48 hours before check-in. Later cancellations forfeit the first night.]',

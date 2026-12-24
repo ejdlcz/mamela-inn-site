@@ -1,4 +1,17 @@
 import { formatPHP } from '../utils/dateHelpers.js';
+import { site } from '../config/siteConfig.js';
+
+function RoomPhoto({ room }) {
+  const match = Object.keys(site.roomImages).find((k) => room.name.toLowerCase().includes(k));
+  const src = room.imageUrl || site.roomImages[match];
+  return (
+    <figure className="photo">
+      <span className="missing">Photo coming soon</span>
+      {src && <img src={src} alt={room.name} loading="lazy" onError={(e) => e.currentTarget.remove()} />}
+      <figcaption className="rate">{formatPHP(room.pricePerNight)} <small>per night</small></figcaption>
+    </figure>
+  );
+}
 
 export default function RoomsSection({ rooms, status, onSelect }) {
   return (
@@ -10,10 +23,10 @@ export default function RoomsSection({ rooms, status, onSelect }) {
       <div className="rooms">
         {rooms.map((r) => (
           <article key={r.id} className="room">
-            {r.imageUrl ? <img src={r.imageUrl} alt={r.name} loading="lazy" /> : <div className="window" />}
+            <RoomPhoto room={r} />
             <h3>{r.name}</h3>
             <p>{r.description}</p>
-            <p><strong>{formatPHP(r.pricePerNight)}</strong> per night, up to {r.maxGuests} guests</p>
+            <p className="muted">Up to {r.maxGuests} guests</p>
             <ul className="tags">{r.amenities.map((a) => <li key={a}>{a}</li>)}</ul>
             <button className="button" onClick={() => onSelect(r.id)}>Select Room</button>
           </article>

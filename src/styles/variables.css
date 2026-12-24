@@ -1,13 +1,20 @@
+/* Brand colors sampled from the Mamela's Inn PMS */
 :root {
-  --ink: #17302a;
-  --leaf: #1f5c4a;
-  --mango: #f2b632;
-  --shell: #f7faf8;
-  --mist: #e3eee9;
+  --rust: #b8420f;
+  --rust-dark: #98350b;
+  --rust-tint: #f8ece7;
+  --ink: #231a12;
+  --muted: #6b6156;
+  --line: #e8e1d6;
+  --surface: #ffffff;
+  --warm: #fcf9f5;
   --error: #a1261b;
-  --display: 'Young Serif', Georgia, serif;
-  --body: 'Figtree', system-ui, sans-serif;
+  --display: 'Fraunces', Georgia, serif;
+  --body: 'Inter', system-ui, sans-serif;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 12px 32px rgba(35, 26, 18, .08);
   --gap: 1.25rem;
-  --pad: clamp(1.25rem, 6vw, 6rem);
-  --radius: 6px;
+  --section: clamp(3.5rem, 8vw, 6rem);
+  --pad: max(1.25rem, calc((100vw - 1200px) / 2));
 }
