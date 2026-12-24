@@ -6,7 +6,7 @@ export default defineConfig(({ mode }) => {
   return {
     base: './',
     plugins: [react()],
-    // Only these two values reach the browser. Never add the service_role key here.
+    // Only these two values reach the browser. Never add a secret key here.
     define: {
       __SUPABASE_URL__: JSON.stringify(env.SUPABASE_URL || ''),
       __SUPABASE_ANON_KEY__: JSON.stringify(env.SUPABASE_ANON_KEY || ''),

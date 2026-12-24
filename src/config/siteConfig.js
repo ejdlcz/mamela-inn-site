@@ -39,5 +39,5 @@ export const db = {
       totalAmount: 'total_amount', status: 'status', notes: 'notes',
     },
   },
-  bookedRangesFunction: 'get_booked_ranges',
+  availabilityView: 'room_availability',
 };

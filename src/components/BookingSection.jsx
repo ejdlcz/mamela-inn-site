@@ -110,6 +110,8 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
             </>
           )}
           {(error || clash) && <p className="error" role="alert">{error || 'This room is taken on those dates.'}</p>}
+          {/* TODO Cloudflare Turnstile: render the widget here. Its token must be verified
+              server-side (e.g. an Edge Function that does the insert), or bots can skip it. */}
           <button className="button" disabled={sending || clash}>{sending ? 'Sending…' : 'Request booking'}</button>
         </aside>
       </form>

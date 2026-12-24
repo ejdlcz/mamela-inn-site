@@ -5,7 +5,11 @@ import { addDays, todayISO } from '../utils/dateHelpers.js';
 // Returns [{ checkIn, checkOut }] only. No guest details.
 export async function getBookedRanges(roomId) {
   if (isDemo) return [{ checkIn: addDays(todayISO(), 10), checkOut: addDays(todayISO(), 12) }];
-  const { data, error } = await supabase.rpc(db.bookedRangesFunction, { p_room_id: roomId });
+  const { data, error } = await supabase
+    .from(db.availabilityView)
+    .select('check_in,check_out')
+    .eq('room_id', roomId)
+    .order('check_in');
   if (error) throw error;
   return data.map((r) => ({ checkIn: r.check_in, checkOut: r.check_out }));
 }

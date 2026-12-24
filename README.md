@@ -11,7 +11,7 @@ With no keys it runs in **demo mode** (sample rooms, nothing saved). Open the ad
 double-clicking `index.html` will not work.
 
 ## Connect Supabase
-1. Copy `.env.example` to `.env`; fill in your project URL and **anon** key (never `service_role`).
+1. Copy `.env.example` to `.env`; fill in your project URL and **anon** key (never a secret key).
 2. Read the warning at the top of `supabase/rls_policies.sql`, then run it in the Supabase SQL Editor.
 3. Restart `npm run dev`.
 
