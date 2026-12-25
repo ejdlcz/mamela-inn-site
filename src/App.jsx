@@ -19,6 +19,12 @@ export default function App() {
       .catch((e) => { console.error(e); setStatus('error'); });
   }, []);
 
+  const [preset, setPreset] = useState(null);
+  const checkRooms = (values) => {
+    setPreset(values);
+    document.getElementById('rooms').scrollIntoView();
+  };
+
   const selectRoom = (id) => {
     setRoomId(id);
     document.getElementById('book').scrollIntoView();
@@ -28,11 +34,11 @@ export default function App() {
     <>
       <Header />
       <main>
-        <Hero />
-        <RoomsSection rooms={rooms} status={status} onSelect={selectRoom} />
+        <Hero onSearch={checkRooms} />
         <AmenitiesSection />
+        <RoomsSection rooms={rooms} status={status} onSelect={selectRoom} />
         <LocationSection />
-        <BookingSection rooms={rooms} roomId={roomId} onRoomChange={setRoomId} />
+        <BookingSection rooms={rooms} roomId={roomId} onRoomChange={setRoomId} preset={preset} />
       </main>
       <Footer />
     </>

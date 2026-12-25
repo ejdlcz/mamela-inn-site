@@ -12,9 +12,9 @@ export default function Header() {
 
   return (
     <header className={scrolled ? 'header scrolled' : 'header'}>
-      <a className="brand" href="#home"><img src="./images/logo.png" alt={site.name} width="665" height="295" /></a>
+      <a className="brand" href="#home"><img src={scrolled ? './images/logo.png' : './images/logo-light.png'} alt={site.name} width="665" height="295" /></a>
       <nav aria-label="Main">
-        {['Home', 'Rooms', 'Amenities', 'Location'].map((n) => (
+        {['Home', 'Amenities', 'Rooms', 'Location'].map((n) => (
           <a key={n} href={`#${n.toLowerCase()}`}>{n}</a>
         ))}
       </nav>

@@ -26,3 +26,8 @@ Warm, boutique hospitality. It must look like the same business as the Mamela's 
 
 ## Facts
 - Edit business details in `src/config/siteConfig.js`. Don't invent amenities, prices, policies or reviews.
+
+## Page layout
+- Full-bleed photo hero with dark overlay and a date bar; header is transparent until scrolled.
+- Then amenities strip, about with offset photos, alternating room rows, location, booking.
+- No testimonials, ratings or menus unless the owner supplies real ones.
