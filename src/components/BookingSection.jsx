@@ -6,7 +6,7 @@ import { todayISO, addDays, nightCount, overlaps, formatDate, formatPHP } from '
 
 const empty = { checkIn: '', checkOut: '', guestsCount: 1, guestName: '', guestEmail: '', guestPhone: '', notes: '' };
 
-export default function BookingSection({ rooms, roomId, onRoomChange, preset }) {
+export default function BookingSection({ rooms, roomId, onRoomChange }) {
   const [form, setForm] = useState(empty);
   const [booked, setBooked] = useState([]);
   const [error, setError] = useState('');
@@ -29,11 +29,6 @@ export default function BookingSection({ rooms, roomId, onRoomChange, preset }) 
       .catch(() => current && setError('Availability could not be checked. We will confirm your dates by phone or email.'));
     return () => { current = false; };
   }, [roomId, done]);
-
-  // Carry over dates and guests chosen in the hero bar.
-  useEffect(() => {
-    if (preset) setForm((f) => ({ ...f, ...preset }));
-  }, [preset]);
 
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 

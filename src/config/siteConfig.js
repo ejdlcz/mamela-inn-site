@@ -7,9 +7,9 @@ export const site = {
   roomImages: { standard: './images/room-standard.jpg', deluxe: './images/room-deluxe.jpg', family: './images/room-family.jpg' },
   heroImage: './images/hero.jpg',
   about: 'We offer a safe and peaceful stay, away from the hustle and bustle of a city. We are excited to have you try and experience our hospitality like home.',
-  amenities: [
-    ['📶', 'Free Wi-Fi'], ['🚗', 'Parking'], ['❄️', 'Air conditioning'],
-    ['🚿', 'Hot shower'], ['📺', 'TV'], ['☕', 'Coffee and water'],
+  amenities: [ // [icon name from AmenitiesSection.jsx, label]
+    ['wifi', 'Free Wi-Fi'], ['parking', 'Parking'], ['aircon', 'Air conditioning'],
+    ['shower', 'Hot shower'], ['tv', 'TV'], ['coffee', 'Coffee and water'],
   ],
   address: 'Purok Ilang Ilang, Poblacion, Kiamba, Sarangani Province',
   landmarks: ['Celebes Sea, within walking distance', 'Main highway, a few meters away'],
