@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import AvailabilityCalendar from './AvailabilityCalendar.jsx';
 import { site } from '../config/siteConfig.js';
 import { isDemo } from '../config/supabaseClient.js';
 import { getBookedRanges, createBooking } from '../services/bookingService.js';
@@ -84,6 +85,12 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
               {rooms.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
             </select>
           </label>
+          <div className="wide">
+            {room ? (
+              <AvailabilityCalendar booked={booked} checkIn={form.checkIn} checkOut={form.checkOut}
+                onPick={(checkIn, checkOut) => setForm((f) => ({ ...f, checkIn, checkOut }))} />
+            ) : <p className="notice">Choose a room to see which dates are full.</p>}
+          </div>
           {field('checkIn', 'Check-in', { type: 'date', min: todayISO() })}
           {field('checkOut', 'Check-out', { type: 'date', min: addDays(form.checkIn || todayISO(), 1) })}
           {field('guestsCount', 'Guests', { type: 'number', min: 1, max: room?.maxGuests })}
@@ -103,12 +110,6 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
               <div className="total"><dt>Total</dt><dd>{formatPHP(total)}</dd></div>
             </dl>
           ) : <p>Choose a room and dates to see your total.</p>}
-          {booked.length > 0 && (
-            <>
-              <p>Already booked:</p>
-              <ul>{booked.map((r) => <li key={r.checkIn}>{formatDate(r.checkIn)} to {formatDate(r.checkOut)}</li>)}</ul>
-            </>
-          )}
           {(error || clash) && <p className="error" role="alert">{error || 'This room is taken on those dates.'}</p>}
           {/* TODO Cloudflare Turnstile: render the widget here. Its token must be verified
               server-side (e.g. an Edge Function that does the insert), or bots can skip it. */}

@@ -8,7 +8,7 @@ Warm, boutique hospitality. It must look like the same business as the Mamela's 
 - Tagline: "At Home Tayo".
 
 ## Typography
-- Headings: Fraunces (editorial serif), letter-spacing `-.02em`. UI, nav, rates and forms: Inter.
+- Headings: Marcellus, letter-spacing `-.01em`. UI, nav, rates and forms: Nunito Sans. Sacramento only for short script accents.
 - Body text 16px with 1.6 line-height. Sentence case.
 
 ## Spacing and layout
@@ -28,9 +28,11 @@ Warm, boutique hospitality. It must look like the same business as the Mamela's 
 - Edit business details in `src/config/siteConfig.js`. Don't invent amenities, prices, policies or reviews.
 
 ## Page layout
-- Full-bleed photo hero with dark overlay (no date bar); header is transparent until scrolled.
-- Then amenities strip, about with offset photos, alternating room rows, location, booking.
-- No testimonials, ratings or menus unless the owner supplies real ones.
+- Announcement strip, header with centered logo, inset rounded hero with text top-left.
+- Then rooms, breakfast, amenities and story, photo moments, location, booking, Facebook band, footer.
+- Facebook only (no Instagram for now). No testimonials or ratings unless the owner supplies real ones.
+- Availability calendar shows full/free dates only, never guest or booking details.
+- Food photos are cropped to the food: no added text, badges or decorations.
 
 ## Design skill
 - `.claude/skills/ui-ux-pro-max` is available for UX and accessibility checks.

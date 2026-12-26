@@ -9,8 +9,9 @@
   --surface: #ffffff;
   --warm: #fcf9f5;
   --error: #a1261b;
-  --display: 'Fraunces', Georgia, serif;
-  --body: 'Inter', system-ui, sans-serif;
+  --display: 'Marcellus', Georgia, serif;
+  --body: 'Nunito Sans', system-ui, sans-serif;
+  --script: 'Sacramento', cursive;
   --radius: 14px;
   --radius-sm: 8px;
   --shadow: 0 12px 32px rgba(35, 26, 18, .08);

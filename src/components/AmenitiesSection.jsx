@@ -6,6 +6,8 @@ const icons = {
   aircon: 'M12 2v20M4 7l16 10M20 7L4 17M9 3l3 3 3-3M9 21l3-3 3 3',
   shower: 'M4 21V6a3 3 0 0 1 6 0v1M6 11a4 4 0 0 1 8 0zM8 14v1M11 16v1M14 14v1',
   tv: 'M3 7h18v12H3zM8 3l4 4 4-4',
+  breakfast: 'M4 3v7a2 2 0 0 0 4 0V3M6 3v18M18 21V3c-3 2-4 6-4 10h4',
+  shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
   coffee: 'M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1a3 3 0 0 1 0 6h-1M8 3v3M12 3v3',
 };
 
