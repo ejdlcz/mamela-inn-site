@@ -220,12 +220,5 @@ nav a { padding: .6rem 0; }
 @media (max-width: 860px) { #book { scroll-margin-top: 6.25rem; } }
 
 .map .button { align-self: flex-start; }
-.map-card { display: none; justify-items: center; gap: .5rem; padding: 2rem 1.25rem; background: var(--rust-tint); border-radius: var(--radius); text-align: center; font-weight: 600; }
-.map-card p { margin: 0; }
-.map-card svg { width: 2.5rem; height: 2.5rem; fill: none; stroke: var(--rust); stroke-width: 1.6; }
-@media (max-width: 760px) {
-  .map iframe { display: none; }
-  .map-card { display: grid; }
-  .map .button { align-self: stretch; }
-}
+@media (max-width: 760px) { .map .button { align-self: stretch; } }
 .map a.button { color: #fff; }
