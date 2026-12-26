@@ -31,17 +31,6 @@ nav a:hover { color: var(--rust); }
 .button:hover { background: var(--rust-dark); border-color: var(--rust-dark); }
 .button:disabled { opacity: .55; cursor: not-allowed; }
 
-.hero { padding: .75rem .75rem 0; }
-.hero-card { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; height: calc(100svh - 8rem); min-height: 30rem; border-radius: 1.5rem; color: #fff; background: var(--ink); }
-.hero-card > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
-.hero-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(35,26,18,0) 30%, rgba(35,26,18,.55) 60%, rgba(35,26,18,.88)); }
-.hero-text { max-width: 40rem; padding: clamp(1.25rem, 4vw, 3.5rem); }
-.hero h1 { font-size: clamp(2.75rem, 5.5vw, 5rem); margin-bottom: .2em; }
-.hero .script { color: #fbece3; }
-.hero-text > p:not(.script) { font-size: 1.15rem; margin: 0; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
-.button.outline { background: transparent; color: #fff; border-color: #fff; }
-.button.outline:hover { background: #fff; color: var(--ink); }
 .script { font: 2rem/1.2 var(--script); color: var(--rust); margin: 0 0 .25rem; }
 
 .breakfast { display: grid; gap: 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: center; }
@@ -125,7 +114,6 @@ footer { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minma
 .links { display: flex; gap: var(--gap); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .ticker > div { animation: none; } .photo img { transition: none; } .photo:hover img { transform: none; } }
 
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2rem; }
 .text-link { font-weight: 600; text-underline-offset: 6px; padding: .6rem 0; }
 .icons svg { width: 32px; height: 32px; fill: none; stroke: var(--rust); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .button, nav a { transition: background-color .2s, border-color .2s, color .2s; }
@@ -172,10 +160,61 @@ nav a { padding: .6rem 0; }
 .moments > div { display: flex; justify-content: center; }
 .moments figure, .moments figure:first-child { width: min(100%, 22rem); }
 @media (max-width: 700px) {
-  .hero-card { height: calc(100svh - 10.5rem); min-height: 32rem; }
-  .hero-actions .button { flex: 1 1 9rem; }
   #book { padding-inline: .75rem; }
   .step, .summary { padding: 1.25rem 1rem; }
   .step { grid-template-columns: 1fr; gap: 1.25rem; }
   .calendar { border: 0; padding: 0; }
 }
+
+/* Home: photo fills the first screen, header floats on it and turns solid on scroll */
+.header { position: fixed; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; justify-content: space-between; color: #fff; background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.header.scrolled { color: var(--ink); background: rgba(255, 255, 255, .94); border-color: var(--line); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.hero { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100vh; min-height: 100svh; padding: 8rem var(--pad) 4rem; color: #fff; }
+.hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(35,26,18,.7), rgba(35,26,18,.3) 40%, rgba(35,26,18,.8)); }
+.hero h1 { font-size: clamp(3rem, 8vw, 6rem); margin-bottom: .2em; }
+.hero p { font-size: 1.2rem; max-width: 36ch; margin: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2rem; }
+@media (max-width: 860px) { .header .brand { order: -1; } .header nav { order: 3; width: 100%; } }
+@media (max-height: 500px) and (orientation: landscape) { .header { position: absolute; } .hero { padding-bottom: 1.5rem; } }
+
+/* Booking: one card */
+#book { padding-block: 1.5rem; scroll-margin-top: 4.5rem; }
+#book h2 { font-size: 2rem; margin-bottom: .5rem; }
+#book .notice { margin: 0 0 .75rem; font-size: .9rem; }
+.booking { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.part { display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
+.part h3, .part .notice { margin: 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.booking input, .booking select, .booking textarea { min-height: 2.6rem; padding: .4rem .7rem; }
+.booking label { gap: .15rem; }
+.booking .calendar { max-width: none; border: 0; padding: 0; }
+.booking .calendar button { min-height: 2rem; }
+.booking .cal-head { margin: 0; }
+.booking .legend { margin: .4rem 0 0; }
+.booking .summary { margin-top: auto; padding: .75rem 1rem; background: var(--warm); box-shadow: none; }
+.booking .summary dl, .booking .summary p { margin: 0 0 .5rem; }
+.booking .summary dl div { padding: .1rem 0; }
+.next, .back, .phone-only { display: none; }
+@media (max-width: 760px) {
+  #book { padding-inline: .75rem; }
+  .booking { grid-template-columns: 1fr; padding: 1rem; }
+  .booking.on-1 [data-step="2"], .booking.on-2 [data-step="1"] { display: none; }
+  .next, .phone-only { display: block; }
+  .back { display: block; align-self: flex-start; border: 0; background: none; padding: .5rem 0; color: var(--rust); font: 600 1rem var(--body); cursor: pointer; }
+}
+#book { padding-block: .75rem 1.5rem; }
+.book-head { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; margin-bottom: .5rem; }
+.book-head h2, #book .book-head .notice { margin: 0; }
+.booking { padding-block: 1rem; }
+.booking .part { gap: .5rem; }
+.booking .calendar button { min-height: 1.75rem; }
+.chosen { margin: 0; font-size: .9rem; }
+@media (max-width: 760px) {
+  .booking .calendar button { min-height: 2.4rem; }
+  .booking .pair { grid-template-columns: 1fr 1fr; }
+  .booking .pair:has(input[type=email]) { grid-template-columns: 1fr; }
+}
+.booking { scroll-margin-top: 6.5rem; }
+.booking .summary { align-self: stretch; }
+@media (max-width: 860px) { #book { scroll-margin-top: 6.25rem; } }

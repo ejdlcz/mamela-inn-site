@@ -28,9 +28,10 @@ Warm, boutique hospitality. It must look like the same business as the Mamela's 
 - Edit business details in `src/config/siteConfig.js`. Don't invent amenities, prices, policies or reviews.
 
 ## Page layout
-- Announcement strip, header with centered logo, inset rounded hero with text top-left.
-- Then rooms, breakfast, amenities and story, photo moments, location, booking, Facebook band, footer.
-- Facebook only (no Instagram for now). No testimonials or ratings unless the owner supplies real ones.
+- Full-screen photo home. Header floats on it (light logo) and turns solid on scroll. No card, no strip above.
+- Then announcement strip, rooms, breakfast, amenities and story, moments, location, booking, Facebook, footer.
+- Booking is one card: two columns on wide screens, two steps on phones.
+- Facebook only. No testimonials or ratings unless the owner supplies real ones.
 - Availability calendar shows full/free dates only, never guest or booking details.
 - Food photos are cropped to the food: no added text, badges or decorations.
 
@@ -38,6 +39,5 @@ Warm, boutique hospitality. It must look like the same business as the Mamela's 
 - `.claude/skills/ui-ux-pro-max` is available for UX and accessibility checks.
 - The brand rules above override its palette, font and style suggestions. No emoji as icons.
 
-## Hero and photos
-- Hero photo fills the first screen; white text sits bottom-left over a dark gradient, on all devices.
+## Photos
 - Size in rem, not px. Never enlarge a small photo crop; ask the owner for the original.
