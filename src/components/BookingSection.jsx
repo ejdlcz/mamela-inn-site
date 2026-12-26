@@ -78,7 +78,9 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
       <h2>Book your stay</h2>
       {isDemo && <p className="notice">Demo mode: sample rooms, and bookings are not saved.</p>}
       <form className="split" onSubmit={submit}>
-        <div className="fields">
+        <div className="steps">
+          <div className="fields step">
+          <h3 className="wide">Your stay</h3>
           <label className="wide">Room
             <select value={roomId} onChange={(e) => onRoomChange(e.target.value)} required>
               <option value="">Choose a room</option>
@@ -94,6 +96,9 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
           {field('checkIn', 'Check-in', { type: 'date', min: todayISO() })}
           {field('checkOut', 'Check-out', { type: 'date', min: addDays(form.checkIn || todayISO(), 1) })}
           {field('guestsCount', 'Guests', { type: 'number', min: 1, max: room?.maxGuests })}
+          </div>
+          <div className="fields step">
+          <h3 className="wide">Your details</h3>
           {field('guestName', 'Full name', { autoComplete: 'name', maxLength: 100 })}
           {field('guestEmail', 'Email', { type: 'email', autoComplete: 'email', maxLength: 150 })}
           {field('guestPhone', 'Phone', { type: 'tel', autoComplete: 'tel', maxLength: 30 })}
@@ -101,6 +106,7 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
             <textarea rows="3" maxLength="500" value={form.notes} onChange={set('notes')} />
           </label>
         </div>
+          </div>
         <aside className="summary" aria-live="polite">
           <h3>Price</h3>
           {total ? (

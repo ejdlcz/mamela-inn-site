@@ -12,7 +12,10 @@ export default function LocationSection() {
           <h3>Check-in and check-out</h3>
           <p>Check-in from {site.checkIn}. Check-out by {site.checkOut}. Please bring a valid ID.</p>
         </div>
-        <iframe title="Map to Mamela's Inn" src={site.mapEmbedUrl} loading="lazy" />
+        <div className="map">
+          <iframe title="Map to Mamela's Inn" src={site.mapEmbedUrl} width="600" height="360" />
+          <a href={site.mapEmbedUrl.replace('&output=embed', '')} target="_blank" rel="noreferrer">Open in Google Maps</a>
+        </div>
       </div>
     </section>
   );

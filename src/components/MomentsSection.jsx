@@ -1,8 +1,6 @@
 export default function MomentsSection() {
   const shots = [
     ['balcony-night', 'Balcony lit with string lights at night', 'Evenings on the balcony'],
-    ['room-table', 'Table and chairs with a kettle beside the window', 'A corner for coffee'],
-    ['room-bed', 'Bed in an air-conditioned room', 'Rest easy'],
   ];
   return (
     <section className="moments">

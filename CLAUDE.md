@@ -37,3 +37,7 @@ Warm, boutique hospitality. It must look like the same business as the Mamela's 
 ## Design skill
 - `.claude/skills/ui-ux-pro-max` is available for UX and accessibility checks.
 - The brand rules above override its palette, font and style suggestions. No emoji as icons.
+
+## Hero and photos
+- Hero photo fills the first screen; white text sits bottom-left over a dark gradient, on all devices.
+- Size in rem, not px. Never enlarge a small photo crop; ask the owner for the original.
