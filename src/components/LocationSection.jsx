@@ -14,7 +14,12 @@ export default function LocationSection() {
         </div>
         <div className="map">
           <iframe title="Map to Mamela's Inn" src={site.mapEmbedUrl} width="600" height="360" />
-          <a href={site.mapEmbedUrl.replace('&output=embed', '')} target="_blank" rel="noreferrer">Open in Google Maps</a>
+          {/* Phones show this card instead of the embedded map. */}
+          <div className="map-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" /></svg>
+            <p>{site.address}</p>
+          </div>
+          <a className="button" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name}, ${site.address}`)}`} target="_blank" rel="noreferrer">Open in Google Maps</a>
         </div>
       </div>
     </section>
