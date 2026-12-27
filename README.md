@@ -43,19 +43,3 @@ Requires Node.js 20 or newer.
 npm install
 npm run dev
 ```
-
-With no keys, the site runs in demo mode. To use a database, copy `.env.example` to `.env.local` and set `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The table and column names are set in `src/config/siteConfig.js`. Read the warning in `supabase/rls_policies.sql` before running it, and never use a secret key.
-
-## Edit content
-
-Text, contacts, map, amenities and fees are in `src/config/siteConfig.js`. Colors and fonts are in `src/styles/variables.css`. Images are in `public/images/`.
-
-## Deploy
-
-Pushing to `main` publishes the site with GitHub Pages. Keys go in **Settings → Secrets and variables → Actions**.
-
-## Before taking real bookings
-
-- Replace the bracketed placeholders and the sample fee.
-- Add a privacy notice (Philippine Data Privacy Act).
-- No email or SMS is sent for new requests.
