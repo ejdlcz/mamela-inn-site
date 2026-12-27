@@ -1,44 +1,61 @@
-# Mamela's Inn website
-React + Vite single-page site with direct booking through Supabase.
+<div align="center">
 
-## Run locally
-Needs Node.js 20 or newer.
+<img src="public/images/logo.png" alt="Mamela's Inn logo" width="220">
 
-    npm install
-    npm run dev
+# Mamela's Inn — Website
 
-With no keys it runs in **demo mode** (sample rooms, nothing saved). Open the address Vite prints;
-double-clicking `index.html` will not work.
+**At Home Tayo**<br>
+The guest website of a family-oriented inn in Kiamba, Sarangani, near the Celebes Sea.
 
-## Connect Supabase
-1. Copy `.env.example` to `.env`; fill in your project URL and **anon** key (never a secret key).
-2. Read the warning at the top of `supabase/rls_policies.sql`, then run it in the Supabase SQL Editor.
-3. Restart `npm run dev`.
+![React](https://img.shields.io/badge/Library-React-61DAFB) ![Vite](https://img.shields.io/badge/Build-Vite-646CFF) ![Supabase](https://img.shields.io/badge/Database-Supabase-3ECF8E) ![Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-222222)
 
-## Map your table and column names
-- Edit the `db` object in `src/config/siteConfig.js` (change the right-hand values only).
-- Make the same renames in `supabase/rls_policies.sql`, which uses the default names.
-- Statuses that block dates are `pending`, `confirmed`, `checked_in`; new web bookings are `pending`.
-- The SQL assumes a new booking needs no other required columns. If your PMS has more, give them defaults.
+[Overview](#overview) · [Screenshots](#screenshots) · [Features](#features) · [Quick start](#quick-start) · [Deploy](#deploy)
+
+</div>
+
+## Overview
+
+A single-page website where guests can see the inn, its rooms and location, and send a booking request.
+
+> **Status:** online booking is not yet connected to the inn's front desk system. The site runs in demo mode with sample rooms, and demo requests are not saved.
+
+## Screenshots
+
+| <img src="docs/screenshots/home.png" alt="Home"><br>**Home** | <img src="docs/screenshots/rooms.png" alt="Rooms"><br>**Rooms** |
+|:---:|:---:|
+| <img src="docs/screenshots/booking.png" alt="Booking"><br>**Booking** | <img src="docs/screenshots/location.png" alt="Location"><br>**Location** |
+
+## Features
+
+| Section | What guests can do |
+|---|---|
+| Home | See the inn and current announcements |
+| Rooms | Compare rooms, rates and capacity, then pick one |
+| Breakfast and amenities | See what is included |
+| Booking | Check the availability calendar and send a request |
+| Location | View the map and nearby landmarks |
+
+## Quick start
+
+Requires Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+With no keys, the site runs in demo mode. To use a database, copy `.env.example` to `.env.local` and set `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The table and column names are set in `src/config/siteConfig.js`. Read the warning in `supabase/rls_policies.sql` before running it, and never use a secret key.
 
 ## Edit content
-Text, contacts, map, amenities and fees are in `src/config/siteConfig.js`. Colors and fonts are in
-`src/styles/variables.css`. Images go in a `public/` folder. If you change fees, update `flat_fee` in the SQL.
 
-## Push to GitHub and deploy
-    git init
-    git add .
-    git commit -m "Initial site"
-    git branch -M main
-    git remote add origin https://github.com/YOUR_USER/mamela-inn-site.git
-    git push -u origin main
+Text, contacts, map, amenities and fees are in `src/config/siteConfig.js`. Colors and fonts are in `src/styles/variables.css`. Images are in `public/images/`.
 
-In the repo: Settings > Pages > Source: **GitHub Actions**. Under Settings > Secrets and variables >
-Actions, add `SUPABASE_URL` and `SUPABASE_ANON_KEY`, then run the workflow again. Without them the
-published site stays in demo mode.
+## Deploy
+
+Pushing to `main` publishes the site with GitHub Pages. Keys go in **Settings → Secrets and variables → Actions**.
 
 ## Before taking real bookings
-- Replace every [bracketed] placeholder and the sample fee.
-- Pending requests hold dates, so cancel fake or stale ones in your PMS. Consider adding a CAPTCHA.
-- No email or SMS is sent. Check your PMS for new pending bookings.
-- You collect personal data: add a privacy notice (Philippine Data Privacy Act).
+
+- Replace the bracketed placeholders and the sample fee.
+- Add a privacy notice (Philippine Data Privacy Act).
+- No email or SMS is sent for new requests.
