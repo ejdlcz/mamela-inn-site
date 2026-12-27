@@ -9,7 +9,7 @@ The guest website of a family-oriented inn in Kiamba, Sarangani, near the Celebe
 
 ![React](https://img.shields.io/badge/Library-React-61DAFB) ![Vite](https://img.shields.io/badge/Build-Vite-646CFF) ![Supabase](https://img.shields.io/badge/Database-Supabase-3ECF8E) ![Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-222222)
 
-[Overview](#overview) · [Screenshots](#screenshots) · [Features](#features) · [Quick start](#quick-start) · [Deploy](#deploy)
+[Overview](#overview) · [Screenshots](#screenshots) · [Features](#features) · [Quick start](#quick-start)
 
 </div>
 
