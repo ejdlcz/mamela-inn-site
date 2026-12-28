@@ -224,3 +224,27 @@ nav a { padding: .6rem 0; }
 .map a.button { color: #fff; }
 .booking .calendar { width: 100%; max-width: 21rem; margin-inline: auto; padding: .5rem .75rem; border: 1px solid var(--line); }
 .booking .chosen { text-align: center; }
+
+/* Menu jumps: each section starts right under the header */
+#rooms, #breakfast, #amenities, #location { scroll-margin-top: var(--header-h, 4.8rem); }
+#breakfast, #amenities, #location { min-height: calc(100vh - var(--header-h, 4.8rem)); min-height: calc(100svh - var(--header-h, 4.8rem)); align-content: center; }
+#amenities, #location { display: grid; grid-template-columns: minmax(0, 1fr); }
+#rooms, #breakfast, #amenities, #location { padding-block: clamp(2rem, 5vh, 4rem); }
+@media (max-height: 500px) and (orientation: landscape) { #rooms, #breakfast, #amenities, #location { scroll-margin-top: 0; } }
+
+/* Location */
+.location-head { text-align: center; margin-bottom: 1.5rem; }
+.location-head h2, .location-head p { margin: 0; }
+.location-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem; }
+.location-cards { display: grid; gap: 1rem; align-content: stretch; }
+.location-card { padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--rust); border-radius: var(--radius); box-shadow: var(--shadow); }
+.location-card ul { margin: 0; padding-left: 1.1rem; }
+.location-card li::marker { color: var(--rust); }
+.location-card dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 .5rem; }
+.location-card dt { font-size: .85rem; color: var(--muted); }
+.location-card dd { margin: 0; font: 1.5rem var(--display); color: var(--rust); }
+.location-card p { margin: 0; }
+#location .map .button { align-self: stretch; }
+@media (max-width: 760px) { .location-grid { grid-template-columns: 1fr; } }
+.location-card dl div { display: block; }
+.location-card dd { white-space: nowrap; }
