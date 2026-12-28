@@ -25,7 +25,7 @@ export default function RoomsSection({ rooms, status, onSelect }) {
             <RoomPhoto room={r} />
             <div className="room-info">
               <h3>{r.name}</h3>
-              <p className="price">{formatPHP(r.pricePerNight)} <small>per night</small></p>
+              {site.showRates && <p className="price">{formatPHP(r.pricePerNight)} <small>per night</small></p>}
               <p>{r.description}</p>
               <p className="muted">Up to {r.maxGuests} guests</p>
               <ul className="tags">{r.amenities.map((a) => <li key={a}>{a}</li>)}</ul>

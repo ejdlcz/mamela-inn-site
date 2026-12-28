@@ -62,7 +62,7 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
         <div className="confirm" role="status">
           <h2>Booking request received</h2>
           <p>Thank you, {done.guestName}. Your booking is <strong>pending</strong> until we confirm it.</p>
-          <p>{done.room}, {formatDate(done.checkIn)} to {formatDate(done.checkOut)}. Total {formatPHP(done.total)}.</p>
+          <p>{done.room}, {formatDate(done.checkIn)} to {formatDate(done.checkOut)}. {site.showRates && `Total ${formatPHP(done.total)}.`}</p>
           <p>We will contact you at {done.guestEmail} or {done.guestPhone}.</p>
           {isDemo && <p><em>Demo mode: nothing was saved or sent.</em></p>}
           <button className="button" onClick={() => setDone(null)}>Make another booking</button>
@@ -127,13 +127,13 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
             <textarea rows="2" maxLength="500" value={form.notes} onChange={set('notes')} />
           </label>
           <div className="summary" aria-live="polite">
-          {total ? (
+          {site.showRates && total ? (
             <dl>
               <div><dt>{formatPHP(room.pricePerNight)} × {nights} night{nights > 1 && 's'}</dt><dd>{formatPHP(subtotal)}</dd></div>
               {site.fees.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{formatPHP(f.amount)}</dd></div>)}
               <div className="total"><dt>Total</dt><dd>{formatPHP(total)}</dd></div>
             </dl>
-          ) : <p>Choose a room and dates to see your total.</p>}
+          ) : <p>{site.showRates ? 'Choose a room and dates to see your total.' : 'We will confirm the rate when we contact you.'}</p>}
           {(error || clash) && <p className="error" role="alert">{error || 'This room is taken on those dates.'}</p>}
           {/* TODO Cloudflare Turnstile: render the widget here. Its token must be verified
               server-side (e.g. an Edge Function that does the insert), or bots can skip it. */}

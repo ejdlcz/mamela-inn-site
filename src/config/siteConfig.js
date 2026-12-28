@@ -1,5 +1,7 @@
 // Edit business details here. Anything in [brackets] is a placeholder.
 export const site = {
+  showRates: false, // set to true to show room prices and booking totals
+  onlineBooking: false, // set to true once the database accepts website bookings
   name: "Mamela's Inn",
   headline: 'At Home Tayo',
   tagline: 'A clean, family-oriented inn in Kiamba, Sarangani, walking distance to the Celebes Sea.',
