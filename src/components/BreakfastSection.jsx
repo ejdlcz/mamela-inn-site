@@ -8,8 +8,8 @@ export default function BreakfastSection() {
         <a className="button" href="#book">Book your stay</a>
       </div>
       <div className="plates">
-        <figure className="photo"><img src="./images/breakfast-1.jpg" alt="Fried egg, rice, grilled sausages and cucumber" loading="lazy" /></figure>
-        <figure className="photo"><img src="./images/breakfast-2.jpg" alt="Fried egg, rice, grilled meat and cucumber" loading="lazy" /></figure>
+        <figure className="photo"><img src="./images/breakfast-1.jpg" alt="Fried egg, rice, hotdogs and cucumber" loading="lazy" /></figure>
+        <figure className="photo"><img src="./images/breakfast-2.jpg" alt="Fried egg, rice, fried fish and cucumber" loading="lazy" /></figure>
       </div>
     </section>
   );
