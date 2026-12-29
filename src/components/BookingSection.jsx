@@ -9,7 +9,7 @@ const longDate = (iso) =>
   new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 
 // Tonight is preselected, like most hotel sites.
-const empty = { checkIn: todayISO(), checkOut: addDays(todayISO(), 1), guestsCount: 1, guestName: '', guestEmail: '', guestPhone: '', notes: '' };
+const empty = { checkIn: todayISO(), checkOut: addDays(todayISO(), 1), roomsCount: 1, guestsCount: 1, guestName: '', guestEmail: '', guestPhone: '', notes: '' };
 
 export default function BookingSection({ rooms, roomId, onRoomChange }) {
   const [form, setForm] = useState(empty);
@@ -17,13 +17,15 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(null);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(''); // '', 'dates' or 'guests'
+  const guestsRef = useRef(null);
   const datesRef = useRef(null);
 
   useEffect(() => {
     if (!open) return;
     const close = (e) => {
-      if (e.type === 'keydown' ? e.key === 'Escape' : !datesRef.current.contains(e.target)) setOpen(false);
+      const box = open === 'dates' ? datesRef : guestsRef;
+      if (e.type === 'keydown' ? e.key === 'Escape' : !box.current.contains(e.target)) setOpen('');
     };
     document.addEventListener('pointerdown', close);
     document.addEventListener('keydown', close);
@@ -32,7 +34,7 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
 
   const room = rooms.find((r) => r.id === roomId);
   const nights = nightCount(form.checkIn, form.checkOut);
-  const subtotal = room ? room.pricePerNight * nights : 0;
+  const subtotal = room ? room.pricePerNight * nights * form.roomsCount : 0;
   const total = nights && room ? subtotal + site.fees.reduce((s, f) => s + f.amount, 0) : 0;
   const clash = nights > 0 && booked.some((r) => overlaps(form.checkIn, form.checkOut, r));
 
@@ -49,17 +51,23 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
 
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
+  const step = (key, n) => {
+    setError('');
+    setForm((f) => ({ ...f, [key]: f[key] + n }));
+  };
+
   async function submit(e) {
     e.preventDefault();
     setError('');
     if (!room) return setError('Choose a room.');
-    if (form.checkIn < todayISO() || !nights) { setOpen(true); return setError('Choose your check-in and check-out dates.'); }
+    if (form.checkIn < todayISO() || !nights) { setOpen('dates'); return setError('Choose your check-in and check-out dates.'); }
     if (clash) return setError('This room is taken on those dates. Choose other dates or another room.');
-    if (Number(form.guestsCount) > room.maxGuests) return setError(`This room fits up to ${room.maxGuests} guests.`);
+    if (form.guestsCount > room.maxGuests * form.roomsCount) return setError(`Each ${room.name} fits up to ${room.maxGuests} guests. Add a room or lower the number of adults.`);
     if (!form.guestName.trim() || !form.guestPhone.trim()) return setError('Enter your name and phone number.');
     setSending(true);
     try {
-      await createBooking({ ...form, roomId, guestsCount: Number(form.guestsCount), totalAmount: total });
+      await createBooking({ ...form, roomId, totalAmount: total,
+        notes: form.roomsCount > 1 ? `Rooms: ${form.roomsCount}. ${form.notes}` : form.notes });
       setDone({ ...form, room: room.name, total });
       setForm(empty);
     } catch (err) {
@@ -76,7 +84,7 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
         <div className="confirm" role="status">
           <h2>Booking request received</h2>
           <p>Thank you, {done.guestName}. Your booking is <strong>pending</strong> until we confirm it.</p>
-          <p>{done.room}, {formatDate(done.checkIn)} to {formatDate(done.checkOut)}. {site.showRates && `Total ${formatPHP(done.total)}.`}</p>
+          <p>{done.roomsCount} × {done.room} for {done.guestsCount} adult{done.guestsCount > 1 && 's'}, {formatDate(done.checkIn)} to {formatDate(done.checkOut)}. {site.showRates && `Total ${formatPHP(done.total)}.`}</p>
           <p>We will contact you at {done.guestEmail} or {done.guestPhone}.</p>
           {isDemo && <p><em>Demo mode: nothing was saved or sent.</em></p>}
           <button className="button" onClick={() => setDone(null)}>Make another booking</button>
@@ -105,11 +113,11 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
             </select>
           </label>
           <div className="stay-dates" ref={datesRef}>
-            <button type="button" className="stay-field" aria-expanded={open} onClick={() => setOpen(!open)}>
+            <button type="button" className="stay-field" aria-expanded={open === 'dates'} onClick={() => setOpen(open === 'dates' ? '' : 'dates')}>
               <span>Dates</span>
               <b>{form.checkIn ? `${longDate(form.checkIn)} - ${form.checkOut ? longDate(form.checkOut) : 'Check-out'}` : 'Select your dates'}</b>
             </button>
-            {open && (
+            {open === 'dates' && (
               <div className="stay-popup" role="dialog" aria-label="Choose your dates">
                 <AvailabilityCalendar booked={booked} checkIn={form.checkIn} checkOut={form.checkOut}
                   onPick={(checkIn, checkOut) => { setError(''); setForm((f) => ({ ...f, checkIn, checkOut })); }} />
@@ -117,19 +125,29 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
                   <p aria-live="polite">
                     {nights ? <>Your stay: <strong>{longDate(form.checkIn)} - {longDate(form.checkOut)}</strong> ({nights} night{nights > 1 && 's'})</> : 'Now choose your check-out date.'}
                   </p>
-                  <button type="button" className="button" onClick={() => setOpen(false)}>Close</button>
+                  <button type="button" className="button" onClick={() => setOpen('')}>Close</button>
                 </div>
               </div>
             )}
           </div>
-          <label className="stay-field stay-guests">
-            <span>Guests</span>
-            <select value={form.guestsCount} onChange={set('guestsCount')}>
-              {Array.from({ length: room?.maxGuests || 4 }, (_, i) => (
-                <option key={i} value={i + 1}>1 Room - {i + 1} Guest{i > 0 && 's'}</option>
-              ))}
-            </select>
-          </label>
+          <div className="stay-guests" ref={guestsRef}>
+            <button type="button" className="stay-field" aria-expanded={open === 'guests'} onClick={() => setOpen(open === 'guests' ? '' : 'guests')}>
+              <span>Rooms and guests</span>
+              <b>{form.roomsCount} Room{form.roomsCount > 1 && 's'} - {form.guestsCount} Guest{form.guestsCount > 1 && 's'} ▾</b>
+            </button>
+            {open === 'guests' && (
+              <div className="guest-popup" role="dialog" aria-label="Choose rooms and guests">
+                {[['roomsCount', 'Room', '🛏', 5], ['guestsCount', 'Adult', '👤', (room?.maxGuests || 4) * form.roomsCount]].map(([key, label, icon, max]) => (
+                  <div className="counter" key={key}>
+                    <span><i aria-hidden="true">{icon}</i> {label}</span>
+                    <button type="button" aria-label={`Remove ${label}`} disabled={form[key] <= 1} onClick={() => step(key, -1)}>−</button>
+                    <output aria-live="polite">{form[key]}</output>
+                    <button type="button" aria-label={`Add ${label}`} disabled={form[key] >= max} onClick={() => step(key, 1)}>+</button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
         <div className="stay-details">
           <h3>Your details</h3>
@@ -144,7 +162,7 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
           <div className="summary" aria-live="polite">
           {site.showRates && total ? (
             <dl>
-              <div><dt>{formatPHP(room.pricePerNight)} × {nights} night{nights > 1 && 's'}</dt><dd>{formatPHP(subtotal)}</dd></div>
+              <div><dt>{formatPHP(room.pricePerNight)} × {nights} night{nights > 1 && 's'} × {form.roomsCount} room{form.roomsCount > 1 && 's'}</dt><dd>{formatPHP(subtotal)}</dd></div>
               {site.fees.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{formatPHP(f.amount)}</dd></div>)}
               <div className="total"><dt>Total</dt><dd>{formatPHP(total)}</dd></div>
             </dl>
