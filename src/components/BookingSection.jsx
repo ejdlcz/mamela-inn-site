@@ -1,11 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import AvailabilityCalendar from './AvailabilityCalendar.jsx';
 import { site } from '../config/siteConfig.js';
 import { isDemo } from '../config/supabaseClient.js';
 import { getBookedRanges, createBooking } from '../services/bookingService.js';
-import { todayISO, nightCount, overlaps, formatDate, formatPHP } from '../utils/dateHelpers.js';
+import { todayISO, addDays, nightCount, overlaps, formatDate, formatPHP } from '../utils/dateHelpers.js';
 
-const empty = { checkIn: '', checkOut: '', guestsCount: 1, guestName: '', guestEmail: '', guestPhone: '', notes: '' };
+const longDate = (iso) =>
+  new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+
+// Tonight is preselected, like most hotel sites.
+const empty = { checkIn: todayISO(), checkOut: addDays(todayISO(), 1), guestsCount: 1, guestName: '', guestEmail: '', guestPhone: '', notes: '' };
 
 export default function BookingSection({ rooms, roomId, onRoomChange }) {
   const [form, setForm] = useState(empty);
@@ -13,7 +17,18 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(null);
-  const [step, setStep] = useState(1); // Used on phones only; wide screens show both.
+  const [open, setOpen] = useState(false);
+  const datesRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e) => {
+      if (e.type === 'keydown' ? e.key === 'Escape' : !datesRef.current.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', close); };
+  }, [open]);
 
   const room = rooms.find((r) => r.id === roomId);
   const nights = nightCount(form.checkIn, form.checkOut);
@@ -38,7 +53,7 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
     e.preventDefault();
     setError('');
     if (!room) return setError('Choose a room.');
-    if (form.checkIn < todayISO() || !nights) return setError('Tap your check-in and check-out dates on the calendar.');
+    if (form.checkIn < todayISO() || !nights) { setOpen(true); return setError('Choose your check-in and check-out dates.'); }
     if (clash) return setError('This room is taken on those dates. Choose other dates or another room.');
     if (Number(form.guestsCount) > room.maxGuests) return setError(`This room fits up to ${room.maxGuests} guests.`);
     if (!form.guestName.trim() || !form.guestPhone.trim()) return setError('Enter your name and phone number.');
@@ -47,7 +62,6 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
       await createBooking({ ...form, roomId, guestsCount: Number(form.guestsCount), totalAmount: total });
       setDone({ ...form, room: room.name, total });
       setForm(empty);
-      setStep(1);
     } catch (err) {
       console.error(err);
       setError('Your request was not saved. The dates may have just been taken. Try again or contact us.');
@@ -71,17 +85,6 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
     );
   }
 
-  // Check the first step before showing the second.
-  function next(e) {
-    const inputs = e.currentTarget.form.querySelectorAll('[data-step="1"] input, [data-step="1"] select');
-    if (![...inputs].every((i) => i.reportValidity())) return;
-    if (!nights) return setError('Check-out must be after check-in.');
-    if (clash) return setError('This room is taken on those dates.');
-    setError('');
-    setStep(2);
-    e.currentTarget.form.scrollIntoView();
-  }
-
   const field = (key, label, props) => (
     <label>{label}<input value={form[key]} onChange={set(key)} required {...props} /></label>
   );
@@ -92,34 +95,46 @@ export default function BookingSection({ rooms, roomId, onRoomChange }) {
         <h2>Book your stay</h2>
         {isDemo && <p className="notice">Demo mode: sample rooms, and bookings are not saved.</p>}
       </div>
-      <form className={`booking on-${step}`} onSubmit={submit}
-        onInvalid={(e) => { const part = e.target.closest('[data-step]'); if (part) setStep(Number(part.dataset.step)); }}>
-        <div className="part" data-step="1">
-          <h3>Your stay</h3>
-          <label>Room
+      <form className="stay-form" onSubmit={submit}>
+        <div className="stay-bar">
+          <label className="stay-field stay-room">
+            <span>Room</span>
             <select value={roomId} onChange={(e) => onRoomChange(e.target.value)} required>
               <option value="">Choose a room</option>
               {rooms.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
             </select>
           </label>
-          {room ? (
-            <AvailabilityCalendar booked={booked} checkIn={form.checkIn} checkOut={form.checkOut}
-              onPick={(checkIn, checkOut) => setForm((f) => ({ ...f, checkIn, checkOut }))} />
-          ) : <p className="notice">Choose a room to see which dates are full.</p>}
-          <p className="chosen" aria-live="polite">
-            Check-in <strong>{form.checkIn ? formatDate(form.checkIn) : 'not set'}</strong> · Check-out <strong>{form.checkOut ? formatDate(form.checkOut) : 'not set'}</strong>
-          </p>
-          <button type="button" className="button next" onClick={next}>Next: your details</button>
-          {step === 1 && error && <p className="error phone-only" role="alert">{error}</p>}
+          <div className="stay-dates" ref={datesRef}>
+            <button type="button" className="stay-field" aria-expanded={open} onClick={() => setOpen(!open)}>
+              <span>Dates</span>
+              <b>{form.checkIn ? `${longDate(form.checkIn)} - ${form.checkOut ? longDate(form.checkOut) : 'Check-out'}` : 'Select your dates'}</b>
+            </button>
+            {open && (
+              <div className="stay-popup" role="dialog" aria-label="Choose your dates">
+                <AvailabilityCalendar booked={booked} checkIn={form.checkIn} checkOut={form.checkOut}
+                  onPick={(checkIn, checkOut) => { setError(''); setForm((f) => ({ ...f, checkIn, checkOut })); }} />
+                <div className="stay-foot">
+                  <p aria-live="polite">
+                    {nights ? <>Your stay: <strong>{longDate(form.checkIn)} - {longDate(form.checkOut)}</strong> ({nights} night{nights > 1 && 's'})</> : 'Now choose your check-out date.'}
+                  </p>
+                  <button type="button" className="button" onClick={() => setOpen(false)}>Close</button>
+                </div>
+              </div>
+            )}
+          </div>
+          <label className="stay-field stay-guests">
+            <span>Guests</span>
+            <select value={form.guestsCount} onChange={set('guestsCount')}>
+              {Array.from({ length: room?.maxGuests || 4 }, (_, i) => (
+                <option key={i} value={i + 1}>1 Room - {i + 1} Guest{i > 0 && 's'}</option>
+              ))}
+            </select>
+          </label>
         </div>
-        <div className="part" data-step="2">
-          <button type="button" className="back" onClick={() => setStep(1)}>‹ Back to your stay</button>
+        <div className="stay-details">
           <h3>Your details</h3>
           <div className="pair">
             {field('guestName', 'Full name', { autoComplete: 'name', maxLength: 100 })}
-            {field('guestsCount', 'Guests', { type: 'number', min: 1, max: room?.maxGuests })}
-          </div>
-          <div className="pair">
             {field('guestEmail', 'Email', { type: 'email', autoComplete: 'email', maxLength: 150 })}
             {field('guestPhone', 'Phone', { type: 'tel', autoComplete: 'tel', maxLength: 30 })}
           </div>
