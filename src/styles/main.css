@@ -242,15 +242,12 @@ nav a { padding: .6rem 0; }
 .moments .script { color: #f0b27a; }
 .moments ul { list-style: none; margin: 0 0 2rem; padding: 0; }
 .moments li { padding: .7rem 0; border-bottom: 1px solid rgba(251, 244, 232, .18); }
-.moments-photos { position: relative; width: min(100%, 25rem); margin-inline: auto; padding-bottom: 3rem; }
+.moments-photos { position: relative; width: min(100%, 25rem); margin-inline: auto; }
 .moments figure { margin: 0; }
 .moments .arch .photo { aspect-ratio: 1; border-radius: 999px 999px var(--radius) var(--radius); border: 6px solid #fbf4e8; }
 .moments figcaption { margin-top: .6rem; text-align: right; color: #e6d6bd; }
-.moments .inset { position: absolute; left: -2rem; bottom: 0; width: 38%; }
-.moments .inset .photo { aspect-ratio: 1; border: 5px solid #fbf4e8; box-shadow: 0 12px 32px rgba(0, 0, 0, .35); }
 @media (max-width: 760px) {
   .moments { grid-template-columns: 1fr; gap: 2rem; }
-  .moments .inset { left: 0; }
 }
 .moments { padding-block: clamp(2.5rem, 7vh, 4.5rem); }
 

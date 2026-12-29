@@ -13,9 +13,6 @@ export default function MomentsSection() {
           <div className="photo"><img src="./images/balcony-night.jpg" alt="Balcony lit with string lights at night" loading="lazy" /></div>
           <figcaption>Evenings on the balcony</figcaption>
         </figure>
-        <figure className="inset">
-          <div className="photo"><img src="./images/about-coffee.jpg" alt="Kettle, cups and coffee on a wooden table" loading="lazy" /></div>
-        </figure>
       </div>
     </section>
   );
